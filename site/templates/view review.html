@@ -1,0 +1,76 @@
+{% extends 'homeindex.html' %}
+
+{% block body %}
+    <style>
+        .star-rating i {
+            font-size: 1.5em;
+            margin-right: 2px;
+        }
+        .card {
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .card-header {
+            font-weight: bold;
+        }
+    </style>
+
+    <!-- Font Awesome for star icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <!-- jQuery and Bootstrap JS -->
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+    <div class="container mt-4">
+        <div class="row">
+            {% for i in data %}
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="card-title">Feedback #{{ forloop.counter }}</h5>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Date:</strong> {{ i.date }}</p>
+                        <p><strong>Feedback:</strong> {{ i.feedback }}</p>
+                        <p><strong>Rating:</strong>
+                            <div class="star-rating" data-rating="{{ i.rating }}"></div>
+                            ({{ i.rating }})
+                        </p>
+                    </div>
+                    <div class="card-footer">
+                        <p><b>Name:</b> {{ i.WORKER.name }}</p>
+                        <p><b>Phone:</b> {{ i.WORKER.phone }}</p>
+                        <p><b>Email:</b> {{ i.WORKER.email }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- JavaScript to render stars -->
+    <script>
+        $(document).ready(function () {
+            $('.star-rating').each(function () {
+                var rating = parseFloat($(this).data('rating'));
+                var fullStars = Math.floor(rating);
+                var halfStar = (rating % 1) >= 0.25 && (rating % 1) < 0.75;
+                var emptyStars = 5 - fullStars - (halfStar ? 1 : 0);
+
+                var html = '';
+                for (var i = 0; i < fullStars; i++) {
+                    html += '<i class="fas fa-star" style="color: #FFD700;"></i>';
+                }
+                if (halfStar) {
+                    html += '<i class="fas fa-star-half-alt" style="color: #FFD700;"></i>';
+                }
+                for (var i = 0; i < emptyStars; i++) {
+                    html += '<i class="far fa-star" style="color: #D3D3D3;"></i>';
+                }
+
+                $(this).html(html);
+            });
+        });
+    </script>
+{% endblock %}

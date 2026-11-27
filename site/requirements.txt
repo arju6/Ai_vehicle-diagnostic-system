@@ -1,0 +1,11 @@
+# Versions recorded from the original local environment.
+django==5.2.19
+numpy==2.5.5
+scikit-learn==1.9.1
+librosa==1.0.1
+joblib==1.6.0
+soundfile==0.14.0
+tensorflow==2.20.0
+pillow==13.0.0
+google-generativeai==0.8.6
+python-dotenv

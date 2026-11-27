@@ -1,0 +1,173 @@
+{% extends 'homeindex.html' %}
+{% block body %}
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- DataTables CSS -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+
+    <!-- DataTables JS -->
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+
+    <style>
+        body {
+            background: #e6e6e6;
+            font-family: "Segoe UI", sans-serif;
+            margin: 0;
+            padding: 40px;
+        }
+
+        .wrapper {
+            width: 80%;
+            margin: 40px auto;
+            padding: 25px;
+            background: #f2f2f2;
+            border: 1px solid #999;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 22px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #777;
+        }
+
+        #myTable {
+            border: 1px solid #777;
+            border-radius: 10px;
+            overflow: hidden;
+            background: white;
+            width: 100%;
+        }
+
+        /* Header */
+        table.dataTable thead {
+            background: #bfbfbf;
+        }
+
+        table.dataTable thead th {
+            padding: 12px;
+            color: #222;
+            font-weight: bold;
+            border-right: 1px solid #888;
+            text-transform: uppercase;
+        }
+
+        table.dataTable thead th:last-child {
+            border-right: none;
+        }
+
+        /* Rows */
+        table.dataTable tbody tr:nth-child(even) {
+            background: #e9e9e9;
+        }
+
+        table.dataTable tbody td {
+            padding: 12px;
+            border-bottom: 1px solid #bbb;
+            color: #333;
+        }
+
+        /* Hover */
+        table.dataTable tbody tr:hover {
+            background: #d6d6d6;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="wrapper">
+    <h2>User Details</h2>
+
+    <table id="myTable" class="display">
+        <thead>
+        <tr>
+            <th>Slno</th>
+            <th>Photo</th>
+            <th>Name</th>
+            <th>Contact</th>
+            <th>Address</th>
+            <th>Latitude</th>
+            <th>Longitude</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        {% for i in data %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td><img src="{{ i.photo.url }}" alt="photo" height="100px" width="100px"></td>
+            <td>{{ i.name }}</td>
+            <td>Email: {{ i.email }} <br> Phone: {{ i.phone }}</td>
+            <td>Place: {{ i.place }} <br> Post: {{ i.district }} <br> Pincode: {{ i.pincode }}</td>
+            <td>{{ i.latitude }}</td>
+            <td>{{ i.longitude }}</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $("#myTable").DataTable();
+    });
+</script>
+
+</body>
+{% endblock %}
+
+
+
+
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <title>Title</title>#}
+{#<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>#}
+{##}
+{#  <!-- DataTables CSS -->#}
+{#  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">#}
+{##}
+{#  <!-- DataTables JS -->#}
+{#  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>#}
+{##}
+{##}
+{##}
+{#</head>#}
+{#<body>#}
+{#<div style="width: 80%; margin: 50px auto;">#}
+{#<table border="3px" id="myTable" class="display" style="width:100%">#}
+{#    <thead>#}
+{#    <tr>#}
+{#        <td>Slno</td>#}
+{#        <td>Photo</td>#}
+{#        <td>Name</td>#}
+{#        <td>Contact</td>#}
+{#        <td>Address</td>#}
+{#        <td>Latitude</td>#}
+{#        <td>Longitude</td>#}
+{#    </tr>#}
+{#    </thead>#}
+{#    {% for i in data %}#}
+{#    <tbody>#}
+{#    <tr>#}
+{#        <td>{{ forloop.counter }}</td>#}
+{#        <td>{{ i.photo }}</td>#}
+{#        <td>{{ i.name }}</td>#}
+{#        <td>Email:{{ i.email }}<br>Phone:{{ i.phone }}</td>#}
+{#        <td>Place:{{ i.place }}<br>Post:{{ i.district }}<br>Pincode:{{ i.pincode }}</td>#}
+{#        <td>{{ i.latitude }}</td>#}
+{#        <td>{{ i.longitude }}</td>#}
+{#    </tr>#}
+{#    </tbody>#}
+{#    {% endfor %}#}
+{#</table>#}
+{#</body>#}
+{#</html>#}

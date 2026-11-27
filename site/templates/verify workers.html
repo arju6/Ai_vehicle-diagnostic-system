@@ -1,0 +1,110 @@
+{% extends 'homeindex.html' %}
+{% block body %}
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+
+    <style>
+        /* Custom styling for DataTables pagination and search to fit B&W theme */
+        .dataTables_wrapper .dataTables_paginate .paginate_button.current {
+            background: #000 !important;
+            color: #fff !important;
+            border: 1px solid #000 !important;
+        }
+        .dataTables_wrapper .dataTables_filter input {
+            border: 1px solid #ccc;
+            padding: 5px;
+            border-radius: 4px;
+        }
+    </style>
+
+<body style="margin: 0; padding: 0; background: #fdfdfd; font-family: 'Inter', 'Segoe UI', Arial, sans-serif; min-height: 100vh;">
+
+<div style="width: 95%; margin: 40px auto; background: #fff; padding: 30px; border: 1px solid #e0e0e0; border-radius: 8px; box-shadow: 0 2px 15px rgba(0,0,0,0.05);">
+
+    <h2 style="text-align: center; margin: 0 0 30px 0; font-weight: 700; color: #000; font-size: 26px; text-transform: uppercase; letter-spacing: 1px;">
+        Worker Verification Panel
+    </h2>
+
+    <table id="myTable" class="display" style="width: 100%; border-collapse: collapse;">
+        <thead>
+        <tr style="background: #000; color: #fff; font-size: 13px; text-transform: uppercase;">
+            <th style="padding: 15px 10px; text-align: center;">Slno</th>
+            <th style="padding: 15px 10px; text-align: center;">Photo</th>
+            <th style="padding: 15px 10px; text-align: left;">Name</th>
+            <th style="padding: 15px 10px; text-align: left;">Contact</th>
+            <th style="padding: 15px 10px; text-align: left;">Address</th>
+            <th style="padding: 15px 10px; text-align: center;">DOB</th>
+            <th style="padding: 15px 10px; text-align: center;">Gender</th>
+            <th style="padding: 15px 10px; text-align: center;">Proof</th>
+            <th style="padding: 15px 10px; text-align: center;">Status</th>
+            <th style="padding: 15px 10px; text-align: center;">Accept</th>
+            <th style="padding: 15px 10px; text-align: center;">Reject</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        {% for i in data %}
+        <tr style="background: #ffffff; border-bottom: 1px solid #eee; transition: background 0.2s;" onmouseover="this.style.background='#f9f9f9'" onmouseout="this.style.background='#ffffff'">
+            <td style="padding: 15px 10px; text-align: center; font-size: 14px; color: #333;">{{ forloop.counter }}</td>
+
+            <td style="padding: 15px 10px; text-align: center;">
+                <img src="{{ i.photo.url }}" alt="Worker" style="width: 60px; height: 60px; border-radius: 4px; object-fit: cover; filter: grayscale(100%); border: 1px solid #ddd;">
+            </td>
+
+            <td style="padding: 15px 10px; font-weight: 700; color: #000; font-size: 14px;">{{ i.name|upper }}</td>
+
+            <td style="padding: 15px 10px; font-size: 13px; color: #444; line-height: 1.5;">
+                <div style="margin-bottom: 3px;"><strong>E:</strong> {{ i.email }}</div>
+                <div><strong>P:</strong> {{ i.phone }}</div>
+            </td>
+
+            <td style="padding: 15px 10px; font-size: 13px; color: #444; line-height: 1.5;">
+                <div style="margin-bottom: 3px;"><strong>Loc:</strong> {{ i.place }}</div>
+                <div>{{ i.district }} - {{ i.pincode }}</div>
+            </td>
+
+            <td style="padding: 15px 10px; text-align: center; font-size: 13px; color: #444;">{{ i.dob }}</td>
+
+            <td style="padding: 15px 10px; text-align: center; font-size: 13px; color: #444;">{{ i.gender }}</td>
+
+            <td style="padding: 15px 10px; text-align: center; font-size: 13px; color: #444;">{{ i.proof }}</td>
+
+            <td style="padding: 15px 10px; text-align: center; font-weight: 700; color: #000; font-size: 13px; text-transform: uppercase;">
+                {{ i.status }}
+            </td>
+
+            <td style="padding: 15px 10px; text-align: center;">
+                <a href="/myapp/accept_req/{{ i.id }}" style="display: inline-block; padding: 8px 16px; border: 2px solid #000; background: #000; color: #fff; font-size: 12px; text-decoration: none; font-weight: 700; border-radius: 4px; transition: 0.3s;" onmouseover="this.style.background='#fff'; this.style.color='#000'" onmouseout="this.style.background='#000'; this.style.color='#fff'">ACCEPT</a>
+            </td>
+
+            <td style="padding: 15px 10px; text-align: center;">
+                <a href="/myapp/reject_req/{{ i.id }}" style="display: inline-block; padding: 8px 16px; border: 2px solid #000; background: #fff; color: #000; font-size: 12px; text-decoration: none; font-weight: 700; border-radius: 4px; transition: 0.3s;" onmouseover="this.style.background='#000'; this.style.color='#fff'" onmouseout="this.style.background='#fff'; this.style.color='#000'">REJECT</a>
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $('#myTable').DataTable({
+            "pageLength": 10,
+            "lengthMenu": [[5, 10, 25, 50, -1], [5, 10, 25, 50, "All"]],
+            "language": {
+                "search": "_INPUT_",
+                "searchPlaceholder": "Search Workers..."
+            },
+            "order": [[0, "asc"]],
+            "columnDefs": [
+                { "orderable": false, "targets": [1, 9, 10] }
+            ]
+        });
+    });
+</script>
+
+</body>
+{% endblock %}

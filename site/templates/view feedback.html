@@ -1,0 +1,105 @@
+{% extends 'homeindex.html' %}
+{% block body %}
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- DataTables CSS -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+
+    <!-- DataTables JS -->
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+
+<div style="background: #e5e5e5; font-family: 'Poppins', sans-serif; color: #333; padding: 40px 0; min-height: 100vh;">
+
+    <div style="width: 80%; margin: auto; padding: 35px; background: #f7f7f7; border-radius: 12px; border: 1px solid #ccc; box-shadow: 0 3px 10px rgba(0,0,0,0.08);">
+
+        <h2 style="text-align: center; margin: 0 0 30px 0; letter-spacing: 1px; font-weight: 600; color: #444; font-size: 26px;">Feedback Table</h2>
+
+        <table id="myTable" class="display" style="width: 100%; border-collapse: collapse; border-radius: 10px; overflow: hidden; background: #fff;">
+            <thead>
+            <tr style="background: #4a4a4a;">
+                <th style="color: #fff; padding: 14px; font-weight: 600; text-transform: uppercase; border-right: 1px solid #5c5c5c; text-align: left;">Slno</th>
+                <th style="color: #fff; padding: 14px; font-weight: 600; text-transform: uppercase; border-right: 1px solid #5c5c5c; text-align: left;">Date</th>
+                <th style="color: #fff; padding: 14px; font-weight: 600; text-transform: uppercase; border-right: 1px solid #5c5c5c; text-align: left;">Feeback</th>
+
+                <th style="color: #fff; padding: 14px; font-weight: 600; text-transform: uppercase; text-align: left;">User</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            {% for i in data %}
+            <tr style="background: #fff; transition: background 0.3s;" onmouseover="this.style.background='#f0f0f0'" onmouseout="this.style.background='#fff'">
+                <td style="padding: 14px; color: #444; border-bottom: 1px solid #ddd;">{{ forloop.counter }}</td>
+                <td style="padding: 14px; color: #444; border-bottom: 1px solid #ddd;">{{ i.date }}</td>
+                <td style="padding: 14px; color: #444; border-bottom: 1px solid #ddd;">{{ i.feedback }}</td>
+
+                <td style="padding: 14px; color: #444; border-bottom: 1px solid #ddd;">{{ i.USER.name }}</td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<script>
+    $(document).ready(function () {
+        $('#myTable').DataTable({
+            "pageLength": 10,
+            "lengthMenu": [[10, 25, 50, -1], [10, 25, 50, "All"]],
+            "language": {
+                "search": "Search Complaints:",
+                "lengthMenu": "Show _MENU_ complaints per page",
+                "info": "Showing _START_ to _END_ of _TOTAL_ complaints",
+                "infoEmpty": "No complaints available",
+                "infoFiltered": "(filtered from _MAX_ total complaints)",
+                "zeroRecords": "No matching complaints found",
+                "paginate": {
+                    "first": "First",
+                    "last": "Last",
+                    "next": "Next",
+                    "previous": "Previous"
+                }
+            },
+            "order": [[0, "asc"]]
+        });
+
+        // Style the DataTables search input
+        $('.dataTables_filter input').css({
+            'background': '#fff',
+            'border': '1px solid #888',
+            'padding': '6px',
+            'border-radius': '4px',
+            'color': '#333'
+        });
+
+        // Style pagination buttons
+        $('.dataTables_paginate a').css({
+            'color': '#333',
+            'border': '1px solid #888',
+            'background': '#ddd',
+            'border-radius': '4px',
+            'margin': '2px'
+        });
+
+        // Add hover effect to pagination
+        $(document).on('mouseenter', '.dataTables_paginate a', function() {
+            $(this).css({
+                'background': '#aaa',
+                'color': '#fff'
+            });
+        }).on('mouseleave', '.dataTables_paginate a', function() {
+            if (!$(this).hasClass('current')) {
+                $(this).css({
+                    'background': '#ddd',
+                    'color': '#333'
+                });
+            }
+        });
+
+        // Style the info text
+        $('.dataTables_info').css('color', '#555');
+    });
+</script>
+
+{% endblock %}
